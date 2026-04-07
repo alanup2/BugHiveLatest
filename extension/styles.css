@@ -1,0 +1,172 @@
+.bughive-marker {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #e94560;
+  border: 3px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  z-index: 999999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.bughive-marker:hover {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.bughive-marker-feedback {
+  background: #00d9a5;
+}
+
+.bughive-marker-question {
+  background: #6495ed;
+}
+
+.bughive-marker-popup {
+  position: absolute;
+  background: #1f1f3a;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 250px;
+  max-width: 320px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 1000000;
+  pointer-events: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  animation: bughiveFadeIn 0.15s ease;
+}
+
+.bughive-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000000;
+}
+
+.bughive-modal {
+  background: #1f1f3a;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90vw;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.bughive-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #2a2a4a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bughive-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bughive-modal-close {
+  background: none;
+  border: none;
+  color: #a0a0b8;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 18px;
+}
+
+.bughive-modal-body {
+  padding: 20px;
+}
+
+.bughive-form-group {
+  margin-bottom: 16px;
+}
+
+.bughive-form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0a0b8;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bughive-form-group input,
+.bughive-form-group textarea,
+.bughive-form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  background: #0f0f1a;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.bughive-form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.bughive-form-group input:focus,
+.bughive-form-group textarea:focus,
+.bughive-form-group select:focus {
+  border-color: #e94560;
+  outline: none;
+}
+
+.bughive-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #2a2a4a;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.bughive-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+
+.bughive-btn-primary {
+  background: #e94560;
+  color: white;
+}
+
+.bughive-btn-primary:hover {
+  background: #d63850;
+}
+
+.bughive-btn-secondary {
+  background: transparent;
+  color: #a0a0b8;
+  border: 1px solid #2a2a4a;
+}
+
+.bughive-btn-secondary:hover {
+  background: #2a2a4a;
+  color: white;
+}
+
+@keyframes bughiveFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bughivePulse {
+  0%, 100% { box-shadow: 0 2px 10px rgba(233, 69, 96, 0.4); }
+  50% { box-shadow: 0 2px 20px rgba(233, 69, 96, 0.7); }
+}

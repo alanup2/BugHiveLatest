@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #e94560;
+      --background: #0f0f1a;
+      --surface: #1f1f3a;
+      --text: #ffffff;
+      --text-secondary: #a0a0b8;
+      --border: #2a2a4a;
+      --success: #00d9a5;
+    }
+    
+    :root[data-theme="light"] {
+      --primary: #f0f0f5;
+      --accent: #e94560;
+      --background: #ffffff;
+      --surface: #f5f5f7;
+      --text: #1a1a2e;
+      --text-secondary: #6b6b7b;
+      --border: #e0e0e5;
+      --success: #00d9a5;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      padding: 16px;
+      transition: background 0.2s, color 0.2s;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .logo svg {
+      width: 28px;
+      height: 28px;
+    }
+    
+    .logo span {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    
+    .logo span span {
+      color: var(--accent);
+    }
+    
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .theme-toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .theme-buttons {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .theme-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .theme-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    
+    .instructions {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .instructions strong {
+      color: var(--accent);
+    }
+    
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .login-form input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    
+    .login-form input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    
+    .login-form input::placeholder {
+      color: var(--text-secondary);
+    }
+    
+    .login-form button {
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .login-form button:hover {
+      opacity: 0.9;
+    }
+    
+    .login-error {
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+    
+    .logged-in {
+      display: none;
+    }
+    
+    .logged-in.active {
+      display: block !important;
+    }
+    
+    .form-group {
+      margin-bottom: 12px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .toggle-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+    
+    .toggle {
+      width: 48px;
+      height: 26px;
+      background: var(--border);
+      border-radius: 13px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .toggle.active {
+      background: var(--accent);
+    }
+    
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+    
+    .toggle.active::after {
+      transform: translateX(22px);
+    }
+    
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 10px;
+      background: var(--surface);
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+    }
+    
+    .status-dot.active {
+      background: var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .logout-btn {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    
+    .logout-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    
+    .user-details {
+      flex: 1;
+    }
+    
+    .user-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .user-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    .settings-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .settings-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .settings-row input {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+    }
+    
+    .settings-row button {
+      padding: 6px 12px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    
+    .api-url-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <svg viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="16" stroke="#e94560" stroke-width="3"/>
+      <circle cx="18" cy="18" r="8" fill="#e94560"/>
+      <circle cx="18" cy="18" r="3" fill="#0f0f1a"/>
+    </svg>
+    <span>Bug<span>Hive</span></span>
+  </div>
+
+  <div class="theme-toggle">
+    <span class="theme-toggle-label">Theme</span>
+    <div class="theme-buttons">
+      <button class="theme-btn active" id="darkThemeBtn">Dark</button>
+      <button class="theme-btn" id="lightThemeBtn">Light</button>
+    </div>
+  </div>
+
+  <div id="loginSection" class="login-form">
+    <div class="login-error" id="loginError">Invalid credentials</div>
+    <input type="email" id="email" placeholder="Email (e.g. admin@bughive.local)" />
+    <input type="password" id="password" placeholder="Password" />
+    <button id="loginBtn">Sign In</button>
+  </div>
+
+  <div id="loggedInSection" class="logged-in">
+    <div class="settings-section">
+      <div class="api-url-label">API URL</div>
+      <div class="settings-row">
+        <input type="text" id="apiUrlInput" placeholder="http://localhost:3001/api" />
+        <button id="saveApiUrlBtn">Save</button>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <div class="user-avatar" id="userAvatar">A</div>
+      <div class="user-details">
+        <div class="user-name" id="userName">Admin</div>
+        <div class="user-role" id="userRole">Admin</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Project</label>
+      <select id="projectSelect">
+        <option value="">Select a project...</option>
+      </select>
+    </div>
+
+    <div id="testerSection" style="display:none;">
+      <div class="toggle-container">
+        <div>
+          <span class="toggle-label">Mark Bug Mode</span>
+          <span class="toggle-desc">Click & drag to mark bugs</span>
+        </div>
+        <div class="toggle" id="feedbackToggle"></div>
+      </div>
+    </div>
+
+    <div id="developerSection" style="display:none;">
+      <div class="toggle-container">
+        <div>
+          <span class="toggle-label">View Markers</span>
+          <span class="toggle-desc">See bugs on this page</span>
+        </div>
+        <div class="toggle" id="viewToggle"></div>
+      </div>
+
+      <div class="toggle-container">
+        <div>
+          <span class="toggle-label">Show Closed Bugs</span>
+          <span class="toggle-desc">Include completed &amp; closed</span>
+        </div>
+        <div class="toggle" id="showClosedToggle"></div>
+      </div>
+    </div>
+
+    <div class="status-indicator">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Ready</span>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">Sign Out</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
