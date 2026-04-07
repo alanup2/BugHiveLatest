@@ -42,7 +42,20 @@ async function request(endpoint, options = {}) {
   }
 
   if (!response.ok) {
-    const message = data?.error || data?.message || response.statusText || `Request failed (${response.status})`;
+    let message = response.statusText || `Request failed (${response.status})`;
+
+    if (data) {
+      if (typeof data.error === 'string') {
+        message = data.error;
+      } else if (typeof data.error === 'object' && data.error !== null) {
+        message = data.error.message || JSON.stringify(data.error);
+      } else if (typeof data.message === 'string') {
+        message = data.message;
+      } else if (typeof data.message === 'object' && data.message !== null) {
+        message = JSON.stringify(data.message);
+      }
+    }
+
     throw new Error(message);
   }
 

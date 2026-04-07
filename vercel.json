@@ -7,7 +7,7 @@
       "config": { "distDir": "dist" }
     },
     {
-      "src": "vercel-api/api/**/*.js",
+      "src": "api/**/*.js",
       "use": "@vercel/node"
     }
   ],
@@ -15,17 +15,22 @@
     {
       "src": "/api/(.*)",
       "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      "dest": "/vercel-api/api/$1"
+      "dest": "/api/$1"
     },
     {
       "src": "/assets/(.*)",
       "methods": ["GET", "HEAD"],
-      "dest": "/frontend/dist/assets/$1"
+      "dest": "/frontend/assets/$1"
+    },
+    {
+      "src": "/(.*\\..*)$",
+      "methods": ["GET", "HEAD"],
+      "dest": "/frontend/$1"
     },
     {
       "src": "/(.*)",
       "methods": ["GET", "HEAD"],
-      "dest": "/frontend/dist/index.html"
+      "dest": "/frontend/index.html"
     }
   ]
 }
